@@ -50,16 +50,19 @@ pub fn update_task(db: &mut Database, id: u32, new_title: Option<String>, new_st
     }
 
     // check  if state didn't change
-    if let Some(check_state) = &new_state {
+    if new_title.is_none() {
 
-        if let Some(task) = db.tasks.iter().find(|task| task.id == id) { // Find the task with the given ID in the database through Logic.rs to control the response flow
+        if let Some(check_state) = &new_state {
 
-            if task.state == *check_state { // The pointer is dereferenced to compare the actual value of the TaskState enum variant
+            if let Some(task) = db.tasks.iter().find(|task| task.id == id) { // Find the task with the given ID in the database through Logic.rs to control the response flow
 
-                return Err(Response::Error(Exceptions::StateDidNotChange));
+                if task.state == *check_state { // The pointer is dereferenced to compare the actual value of the TaskState enum variant
+
+                    return Err(Response::Error(Exceptions::StateDidNotChange));
+
+                }
 
             }
-
         }
     }
     
