@@ -89,7 +89,7 @@ fn main() {
 
             "2" => {
                 // view_tasks prints the tasks itself; we only handle the error case here.
-                if let Err(Response::Error(e)) = logic::view_tasks(&mut db) {
+                if let Err(Response::Error(e)) = logic::view_tasks(&db) {
                     println!("{}", describe(&e));
                 }
             }

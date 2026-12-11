@@ -93,7 +93,7 @@ pub fn remove_task(db: &mut Database, id: u32) -> Result<Response, Response> {
 
 }
 
-pub fn view_tasks(db: &mut Database) -> Result<Response, Response> {
+pub fn view_tasks(db: &Database) -> Result<Response, Response> {
 
     if db.tasks.is_empty() {
 
